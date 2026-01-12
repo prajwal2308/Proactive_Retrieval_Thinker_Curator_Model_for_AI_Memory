@@ -1,0 +1,326 @@
+# =============================================================================
+# Thinker-Curator Project - .gitignore
+# =============================================================================
+
+# =============================================================================
+# DATASETS (Large Files - Not Included in Repository)
+# =============================================================================
+# Download from Google Drive: https://drive.google.com/drive/folders/1JIUX1YR9KXFafPW69eoSpZAo6ckYLPGq?usp=drive_link
+
+backend/datasets/*.csv
+backend/datasets/*.jsonl
+backend/datasets/*.json
+backend/datasets/**/*.csv
+backend/datasets/**/*.jsonl
+backend/datasets/**/*.json
+!backend/datasets/.gitkeep
+
+# =============================================================================
+# ML DATA FILES (Large Preprocessed Data)
+# =============================================================================
+
+backend/app/ml/data/*.csv
+backend/app/ml/data/*.pkl
+backend/app/ml/data/*.json
+backend/app/ml/data/*.jsonl
+backend/app/ml/data/**/*
+!backend/app/ml/data/.gitkeep
+
+# =============================================================================
+# MODEL ARTIFACTS (Large Model Files)
+# =============================================================================
+
+backend/app/models/*.pkl
+backend/app/models/*.pt
+backend/app/models/*.pth
+backend/app/models/*.safetensors
+backend/app/models/*.bin
+backend/app/models/*.onnx
+backend/app/models/**/model.safetensors
+backend/app/models/**/pytorch_model.bin
+backend/app/models/**/model.pt
+backend/app/models/**/checkpoint-*
+backend/app/models/**/training_args.bin
+backend/app/models/**/optimizer.pt
+backend/app/models/**/scheduler.pt
+backend/app/models/**/rng_state.pth
+!backend/app/models/.gitkeep
+
+# Keep model config files (small)
+!backend/app/models/**/config.json
+!backend/app/models/**/tokenizer_config.json
+!backend/app/models/**/special_tokens_map.json
+!backend/app/models/**/added_tokens.json
+!backend/app/models/**/tokenizer.json
+!backend/app/models/**/vocab.txt
+!backend/app/models/**/merges.txt
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+
+# Virtual Environment
+backend/venv/
+backend/env/
+backend/.venv/
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# =============================================================================
+# NODE.JS / FRONTEND
+# =============================================================================
+
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+frontend/coverage/
+frontend/dist/
+frontend/build/
+frontend/.next/
+frontend/out/
+frontend/.npm
+frontend/.eslintcache
+frontend/.yarn/
+frontend/.yarn-integrity
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/.vite/
+
+# =============================================================================
+# ENVIRONMENT & CONFIG
+# =============================================================================
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+backend/.env.local
+frontend/.env
+frontend/.env.local
+*.env
+!.env.example
+!.env.sample
+
+# =============================================================================
+# LOGS
+# =============================================================================
+
+*.log
+logs/
+backend/logs/
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# =============================================================================
+# OS FILES
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# TEMPORARY & CACHE FILES
+# =============================================================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+.temp/
+tmp/
+temp/
+
+# # =============================================================================
+# # EVALUATION RESULTS (Large JSON Files)
+# # =============================================================================
+
+# backend/evaluation_results.json
+# backend/evaluation_results.txt
+# backend/npdcg_results.json
+# backend/npdcg_results.txt
+# backend/npdcg_evaluation_report.json
+# backend/npdcg_evaluation_report.md
+# backend/evaluation_run.log
+# backend/*_results.json
+# backend/*_results.txt
+# backend/*_report.json
+# backend/*_report.md
+
+# # Keep reports directory structure but ignore large files
+# reports/evaluation/*.json
+# reports/evaluation/*.md
+# !reports/evaluation/.gitkeep
+# !reports/evaluation/README.md
+
+# =============================================================================
+# EXPORTED CSV FILES (Root Level - Keep Small Summary Files)
+# =============================================================================
+
+# Ignore all CSV files by default
+*.csv
+
+# But keep small summary CSV files in root (if they exist)
+!classification_metrics.csv
+!ranking_metrics.csv
+!comprehensive_results.csv
+
+# Keep .gitkeep files
+!backend/datasets/.gitkeep
+!backend/app/ml/data/.gitkeep
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+
+docker-compose.override.yml
+.dockerignore
+
+# =============================================================================
+# MISC
+# =============================================================================
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Compressed files
+*.zip
+.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+# Exclude submission zip (use create_submission_zip.sh to generate)
+*_submission.zip
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Large test files
+test_data/
+test_files/
+large_test_*.csv
+large_test_*.json
+
+# Large evaluation report files (keep structure, exclude large data)
+reports/npdcg_results.json
+reports/npdcg_results.txt
+reports/npdcg_evaluation_report.json
+reports/npdcg_evaluation_report.md
+reports/evaluation/*.json
+reports/evaluation/*.md
+!reports/evaluation/.gitkeep
+!reports/evaluation/README.md
+
+# =============================================================================
+# KEEP EMPTY DIRECTORIES
+# =============================================================================
+
+# Create .gitkeep files in empty directories that should be tracked
+!backend/datasets/.gitkeep
+!backend/app/ml/data/.gitkeep
+!backend/app/models/.gitkeep
+!reports/evaluation/.gitkeep
+!reports/training/.gitkeep
+!reports/analysis/.gitkeep

@@ -1,0 +1,52 @@
+# .gitignore Configuration Summary
+
+This file explains what is excluded from version control.
+
+## 🚫 Excluded Items (Large Files)
+
+### 1. Datasets
+- `backend/datasets/*.csv` - Training/test data (8.51 GB train.csv)
+- `backend/datasets/*.jsonl` - Original JSONL format
+- **Download from**: [Google Drive](https://drive.google.com/drive/folders/1JIUX1YR9KXFafPW69eoSpZAo6ckYLPGq?usp=drive_link)
+
+### 2. ML Data Files
+- `backend/app/ml/data/*.csv` - Preprocessed training data
+- `backend/app/ml/data/*.pkl` - Pickled data files
+- All files in `backend/app/ml/data/`
+
+### 3. Model Artifacts
+- `backend/app/models/*.pkl` - Trained classical models
+- `backend/app/models/**/model.safetensors` - Transformer model weights (440MB+)
+- `backend/app/models/**/pytorch_model.bin` - PyTorch model files
+- Training checkpoints and optimizer states
+
+**Note**: Model config files (config.json, tokenizer files) are kept as they're small.
+
+### 4. Virtual Environments
+- `backend/venv/` - Python virtual environment
+- All `venv/`, `env/`, `.venv/` directories
+
+### 5. Evaluation Results
+- `backend/evaluation_results.json` - Large evaluation outputs
+- `backend/npdcg_results.json` - Ranking metrics
+- Large report files
+
+## ✅ Included Items
+
+- Source code (`.py`, `.tsx`, `.ts` files)
+- Configuration files (`.json`, `.yaml`, `.toml`)
+- Model config files (small JSON files)
+- Documentation (`.md` files)
+- Small summary CSV files in root (if generated)
+- `.gitkeep` files for empty directories
+
+## 📝 To Track Empty Directories
+
+The following directories have `.gitkeep` files to preserve structure:
+- `backend/datasets/.gitkeep`
+- `backend/app/ml/data/.gitkeep`
+- `backend/app/models/.gitkeep`
+- `reports/evaluation/.gitkeep`
+- `reports/training/.gitkeep`
+- `reports/analysis/.gitkeep`
+
